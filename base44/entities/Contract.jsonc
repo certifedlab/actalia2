@@ -1,0 +1,114 @@
+{
+  "name": "Contract",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Contract title or description"
+    },
+    "contract_type": {
+      "type": "string",
+      "enum": [
+        "lease",
+        "sale",
+        "service",
+        "employment",
+        "other"
+      ],
+      "description": "Type of contract"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_process",
+        "registered",
+        "expired",
+        "cancelled"
+      ],
+      "default": "draft"
+    },
+    "token": {
+      "type": "string",
+      "description": "Unique contract registration token"
+    },
+    "registration_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date when contract was registered"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Contract expiry date"
+    },
+    "landlord_name": {
+      "type": "string"
+    },
+    "landlord_id": {
+      "type": "string",
+      "description": "Landlord identification number"
+    },
+    "landlord_email": {
+      "type": "string"
+    },
+    "tenant_name": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string",
+      "description": "Tenant identification number"
+    },
+    "tenant_email": {
+      "type": "string"
+    },
+    "guarantor_name": {
+      "type": "string"
+    },
+    "guarantor_id": {
+      "type": "string",
+      "description": "Guarantor identification number"
+    },
+    "guarantor_email": {
+      "type": "string"
+    },
+    "property_address": {
+      "type": "string"
+    },
+    "monthly_amount": {
+      "type": "number"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "BRL"
+      ],
+      "default": "USD"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of document file URLs"
+    },
+    "document_labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Labels for each document"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "contract_type",
+    "status"
+  ]
+}
